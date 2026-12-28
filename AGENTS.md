@@ -47,7 +47,7 @@ All financial calculations MUST live in `CostingEngine.kt` and be documented wit
 ## Current Build Status
 - [ ] `model/` data classes (`Ingredient`, `ProductCost`)
 - [ ] `utils/CostingEngine.kt` + currency formatter
-- [ ] `data/` Room SQLite setup (`AppDatabase`, DAOs, entities)
+- [x] `data/` Room SQLite setup (`AppDatabase`, DAOs, entities)
 - [ ] `ui/` Main Dashboard (`MainActivity` + `activity_main.xml`)
 - [ ] `ui/` Costing Calculator (`CalculatorActivity` + `activity_calculator.xml`)
 - [ ] Share / Save Computation summary (`Intent.ACTION_SEND`)
