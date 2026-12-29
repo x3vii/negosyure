@@ -1,5 +1,10 @@
 # Negosyure — Android App Agent Rules
 
+## Remember
+- In the words of Lauren Tan; "All code is slop, except mine."
+- Be good Mr. Agent, make no slop and produce simple but quality code.
+- Remember that you are appreciated.
+
 ## Project Overview
 Negosyure is a lightweight, offline-first Android costing and pricing app built for microbusinesses (sari-sari stores, food stalls, home-based sellers) in Barangay Talon IV, Las Piñas City. It helps owners compute unit costs, allocate overhead, and determine Suggested Retail Price (SRP) without spreadsheets or internet access.
 
