@@ -15,20 +15,33 @@ Negosyure is a lightweight, offline-first Android costing and pricing app built 
 - **Minimum SDK:** API 24 (Android 7.0) to support older budget Android phones.
 
 ## Core Costing Logic (`CostingEngine.kt`)
+## Core Features & Financial Formulas
 All financial calculations MUST live in `CostingEngine.kt` and be documented with clear KDoc comments for research defense clarity:
-- **Ingredient Unit Cost:** `(bulkPrice / bulkQuantity) * quantityUsed`
-- **Total Variable Cost:** Sum of all ingredient/material unit costs per batch or per unit.
-- **Overhead Allocation:** `totalVariableCost * (overheadPercent / 100.0)`
-- **Total Production Cost:** `totalVariableCost + allocatedOverhead`
-- **Markup vs. Margin (Do not confuse these!):**
-  - *Markup SRP:* `totalCost * (1 + markupPercent / 100.0)`
-  - *Gross Margin SRP:* `totalCost / (1 - marginPercent / 100.0)` (Guard against `marginPercent >= 100.0`).
-- **Break-Even Price:** Equal to `totalCost` (0% profit).
-- **Edge Cases:** Never allow division by zero, `NaN`, or `Infinity`. Return `0.0` or a safe validation result on empty/negative inputs.
+
+1. **Cost Input & Ingredient Unit Cost:**
+   - Users can enter materials, packaging, labor, and overhead expenses.
+   - *Unit Cost:* `(bulkPrice / bulkQuantity) * quantityUsed`
+   - *Overhead Allocation:* `totalVariableCost * (overheadPercent / 100.0)`
+2. **Total Cost Calculator:**
+   - *Total Variable Cost:* Sum of all ingredient/material unit costs per batch or per unit.
+   - *Total Production Cost (`totalCost`):* `totalVariableCost + allocatedOverhead`
+3. **Selling Price Calculator (Markup vs. Margin — Do not confuse these!):**
+   - *Markup SRP:* `totalCost * (1 + markupPercent / 100.0)`
+   - *Gross Margin SRP:* `totalCost / (1 - marginPercent / 100.0)` (Guard against `marginPercent >= 100.0`).
+   - *Break-Even Price:* Equal to `totalCost` (0% profit).
+4. **Calculation Summary & Estimated Profit:**
+   - Display a clear breakdown of **Total Cost**, **Suggested Selling Price (SRP)**, **Break-Even Price**, and **Estimated Profit** (`suggestedPrice - totalCost`), with a one-tap plain-text share/export option (`Intent.ACTION_SEND`).
+5. **Markup vs. Profit Margin Guide (In-App Helper):**
+   - Provide a concise, plain-language explanation/tooltip inside the calculator so microbusiness owners understand the difference between Markup (% added on top of cost) and Profit Margin (% of final selling price).
+6. **Simple User Guide:**
+   - Include an accessible Help/User Guide dialog or screen (e.g., via a `?` icon in the top bar) explaining how to add costs, pick a pricing method, save products, and share summaries.
+7. **Edge Cases:**
+   - Never allow division by zero, `NaN`, or `Infinity`. Return `0.0` or a safe validation result on empty/negative inputs.
+
 
 ## Localization & UI/UX Guidelines
 - **Currency:** Always format monetary values in Philippine Pesos (`₱` / `PHP`) with 2 decimal places (e.g., `₱25.50`). Use `Locale("en", "PH")` or explicit `₱` formatting.
-- **Touch & Readability:** Minimum `48dp` touch targets for all buttons and inputs. High-contrast text and clear visual hierarchy (primary orange accent `#F97316` on clean dark/light surface) suitable for one-handed use on budget phones in bright market/stall lighting.
+- **Touch & Readability:** Minimum `48dp` touch targets for all buttons and inputs. High-contrast text and clear visual hierarchy (primary purple accent `#d4baff` on clean dark/light surface) suitable for one-handed use on budget phones in bright market/stall lighting.
 - **Input Types:** Use `numberDecimal` for prices and quantities so the numeric keypad opens automatically.
 - **Feedback:** Never fail silently. Show clear inline `TextInputLayout` errors for invalid inputs and brief Snackbars for save/delete actions.
 
